@@ -60,6 +60,10 @@ public class OrchestratorService {
 
                 kafkaTemplate.send("OrderCompletedTopic",
                         new OrderCompletedEvent(order.getOrderNumber()));
+
+                // with key n ordering
+                // kafkaTemplate.send("OrderCompletedTopic", order.getOrderNumber(),
+                //        new OrderCompletedEvent(order.getOrderNumber()));
                 log.info("ORDER COMPLETED EVENT SENT - Order Number: {}", order.getOrderNumber());
 
                 return "Order placed successfully";

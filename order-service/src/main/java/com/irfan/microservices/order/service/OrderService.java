@@ -64,7 +64,11 @@ public class OrderService {
         if (allProductInStock) {
             order = orderRepository.save(order);
             log.info("ORDER SAVED SUCCESSFULLY, ID = " + order.getId());
+
             kafkaTemplate.send("NotificationTopic", new OrderPlacedEvent(order.getOrderNumber()));
+            // with key for ordering
+            // kafkaTemplate.send("NotificationTopic", order.getOrderNumber(), new OrderPlacedEvent(order.getOrderNumber()));
+
             log.info("NOTIF SENT SUCCESSFULLY, ORDER NUMBER = " + order.getOrderNumber());
         } else {
             throw new IllegalArgumentException("Product is not in stock, please try again later");
