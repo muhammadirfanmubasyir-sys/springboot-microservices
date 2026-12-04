@@ -45,7 +45,7 @@ public class OrchestratorService {
         log.info("ORDER CREATED EVENT SENT - Order Number: {}", order.getOrderNumber());
 
         try {
-            InventoryResponse[] arrInventoryResponse = callInventoryService(order);
+            InventoryResponse[] arrInventoryResponse = callInventoryService_CheckSkuCode(order);
 
             boolean allProductInStock = false;
             if (arrInventoryResponse != null) {
@@ -73,6 +73,7 @@ public class OrchestratorService {
         }
     }
 
+    // IF NEEDED ONLY !!!
     @KafkaListener(topics = "InventoryReservedTopic", groupId = "order-group")
     public void handleInventoryReserved(InventoryReservedEvent event) {
         log.info("INVENTORY RESERVED EVENT RECEIVED - Order Number: {}", event.getOrderNumber());
@@ -87,6 +88,7 @@ public class OrchestratorService {
         });
     }
 
+    // IF NEEDED ONLY !!!
     @KafkaListener(topics = "InventoryFailedTopic", groupId = "order-group")
     public void handleInventoryFailed(InventoryFailedEvent event) {
         log.info("INVENTORY FAILED EVENT RECEIVED - Order Number: {}, Reason: {}",
@@ -119,7 +121,7 @@ public class OrchestratorService {
         return order;
     }
 
-    private InventoryResponse[] callInventoryService(Order order) {
+    private InventoryResponse[] callInventoryService_CheckSkuCode(Order order) {
         List<String> skuCodes = order.getOrderLineItemsList().stream()
                 .map(OrderLineItems::getSkuCode)
                 .toList();

@@ -13,6 +13,14 @@ public class NotificationServiceApplication {
         SpringApplication.run(NotificationServiceApplication.class, args);
     }
 
+    @KafkaListener(topics = "OrderCreatedTopic", groupId = "notification-group")
+    @Observed(name = "message.count")
+    public void handleOrderCreated(OrderCreatedEvent event) {
+        log.info("================================================================");
+        log.info("ORDER CREATED - Order Number: {}", event.getOrderNumber());
+        log.info("================================================================");
+    }
+
     @KafkaListener(topics = "OrderCompletedTopic", groupId = "notification-group")
     @Observed(name = "message.count")
     public void handleOrderCompleted(OrderCompletedEvent event) {
